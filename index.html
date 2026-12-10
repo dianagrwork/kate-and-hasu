@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kate and Hasu concept</title>
+<meta name="claude:search" content="A website concept for a twenty-room boutique hotel in Chiang Mai, made as a design preview. It opens on a full-screen photo of the wooden hotel facade against blue sky with a huge thin lowercase name and a booking bar, then cream editorial sections with rooms and photo sliders, the pool and rooftop, breakfast, guest ratings, a 40-photo gallery with lightbox and a book-direct form. Similar to a luxury villa or resort homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Italiana&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/facade-sky.jpg">
+<style>
+/* VOICE occasion, hushed luxury: a boutique-villa homepage that sells the stay in photographs
+   IDEA a printed resort lookbook: cream paper, olive serif capitals, the hotel's own photographs laid full-bleed
+   PICTURE the wooden facade against Chiang Mai sky, full screen, name huge and thin in white glow
+   COLOUR cream ground, olive ink, deep forest night bands, wood amber accent; sky blue from the photos
+   TYPE Geist 200 thin display + Italiana capitals + Pinyon Script accents in white
+   LAYOUT laptop: photo hero with booking bar; cream bands alternate text and photos; phone: stacked, slider strips */
+:root{color-scheme:light dark;--bg:light-dark(#f6f2e9,#14160f);--paper:light-dark(#fffdf8,#1b1d15);--ink:light-dark(#2e2c1a,#ece7d6);--olive:light-dark(#5e5a26,#d4cd8e);--mute:light-dark(#6c6950,#aeaa90);--line:light-dark(#e3ddcc,#30322a);--deep:#1c2620;--wood:#b07a49;--glow:0 0 18px rgba(255,255,255,.55),0 2px 30px rgba(18,45,80,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.62 Geist,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h2{font-family:Italiana,serif;font-weight:400;font-size:clamp(36px,4.8vw,58px);line-height:1.04;letter-spacing:.01em;text-transform:uppercase;color:var(--olive);margin:0 0 18px;text-wrap:balance}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:34em}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;font:400 15px Geist,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.btn.fill{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--wood);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.ribbon{background:#10170f;color:#cfd3c4;font-size:13px;text-align:center;padding:7px 16px;position:relative;z-index:31}
+.ribbon b{font-weight:500;color:#fff}
+@media(max-width:640px){.ribbon span{display:none}}
+nav{position:fixed;left:0;right:0;top:30px;z-index:30;color:#fff;transition:background .3s,color .3s,top .3s,box-shadow .3s}
+nav.solid{top:0;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:14px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Italiana,serif;font-size:20px;letter-spacing:.16em;white-space:nowrap}
+.logo svg{width:30px;height:30px}
+nav:not(.solid) .logo{text-shadow:var(--glow)}
+.links{display:flex;gap:4px 26px;margin-left:auto;font-size:15px}
+.links a{text-decoration:none;padding:8px 0;opacity:.88}
+.links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 20px}
+nav:not(.solid) .btn{background:rgba(255,255,255,.16);backdrop-filter:blur(6px)}
+nav.solid .btn{background:var(--olive);border-color:var(--olive);color:var(--paper)}
+.burger{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+@media(max-width:900px){.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);color:var(--ink);padding:8px max(5vw,16px) 18px;box-shadow:0 12px 30px rgba(0,0,0,.12)}.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line)}.burger{display:block}nav .btn{display:none}}
+</style>
+<div class="ribbon"><b>Website concept by DIVANNÉ STUDIO</b><span> · a design preview for Kate &amp; Hasu, not the hotel's official site</span></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20 33C14 28 13 19 20 8c7 11 6 20 0 25Z"/><path d="M20 33c-6-1-12-6-13-15 5 1 9 4 11 9M20 33c6-1 12-6 13-15-5 1-9 4-11 9M20 33c-8 1-15-2-17-8 5-1 9 0 12 3M20 33c8 1 15-2 17-8-5-1-9 0-12 3"/></svg>KATE &amp; HASU</a>
+  <div class="links" id="links"><a href="#about">About</a><a href="#rooms">Rooms</a><a href="#house">The house</a><a href="#gallery">Gallery</a><a href="#around">Chiang Mai</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="#book">Book direct</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(100svh,980px);display:grid;color:#fff;overflow:hidden;background:#7fa9d6}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.07)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,70,.18) 0%,transparent 30%,transparent 55%,rgba(12,20,14,.55) 100%)}
+.hin{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(120px,16vh,180px) max(5vw,16px) clamp(24px,4vw,44px);display:grid;grid-template-rows:auto 1fr auto;gap:20px}
+.hero h1{margin:0;font-weight:200;font-size:clamp(78px,14.5vw,210px);line-height:.84;letter-spacing:-.05em;text-shadow:var(--glow)}
+.hero h1 .script{display:block;font-size:clamp(34px,4.4vw,62px);letter-spacing:0;line-height:1.1;margin:.18em 0 0 .08em}
+.hero .tag{align-self:end;max-width:24em;font-size:clamp(17px,1.6vw,20px);line-height:1.4;margin:0;text-shadow:0 1px 16px rgba(0,0,0,.35)}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;background:rgba(255,253,248,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px);border-radius:22px;padding:14px}
+.bar label{display:block;font-size:13px;margin:0 0 4px 4px;opacity:.92}
+.bar input,.bar select{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.9);color:#2e2c1a;padding:0 12px;font:400 16px Geist,sans-serif}
+.bar .btn{background:#fff;color:#2e2c1a;border-color:#fff;min-height:48px}
+@media(max-width:760px){.hero::after{background:linear-gradient(180deg,rgba(20,40,70,.2) 0%,transparent 28%,rgba(12,20,14,.25) 50%,rgba(12,20,14,.7) 100%)}.bar{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .btn{grid-column:1/-1}.hero>img{object-position:72% 40%}}
+</style>
+<header class="hero" id="top">
+  <img src="img/facade-sky.jpg" alt="Kate &amp; Hasu's wooden slatted facade under a clear blue sky" fetchpriority="high">
+  <div class="hin">
+    <div></div>
+    <h1>kate &amp; hasu<span class="script">Boutique Chiangmai</span></h1>
+    <div>
+      <p class="tag">twenty white rooms, a plunge pool and rooftop daybeds, five minutes on foot from Tha Phae Gate</p>
+      <form class="bar" id="hbar" style="margin-top:22px">
+        <div><label for="hci">Check-in</label><input id="hci" type="date"></div>
+        <div><label for="hco">Check-out</label><input id="hco" type="date"></div>
+        <div><label for="hgu">Guests</label><select id="hgu"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
+        <button class="btn" type="submit">Check availability</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.about p{color:var(--mute);max-width:32em}
+.about .script{font-size:clamp(40px,4.6vw,60px);color:var(--olive);line-height:1;display:block;margin:6px 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:18px 40px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.facts b{display:block;font-weight:200;font-size:clamp(34px,3.6vw,46px);line-height:1;color:var(--ink);white-space:nowrap}
+.facts span{font-size:14px;color:var(--mute)}
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(12,clamp(26px,3.3vw,46px));gap:12px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:4px;box-shadow:0 14px 32px rgba(46,44,26,.14)}
+.c1{grid-column:1/8;grid-row:1/7}.c2{grid-column:8/13;grid-row:2/6}.c3{grid-column:5/13;grid-row:6/13;z-index:1}.c4{grid-column:1/5;grid-row:7/12}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>A home in the old city</h2>
+    <span class="script">your home away from home</span>
+    <p>Hasu is Japanese for lotus, and the house grows the same way: quiet and light on a busy lane between the old city and the river. White marble, pale wood, misty-mountain murals and a hand-drawn lotus on every door.</p>
+    <p>Spend the day on temples, markets and khao soi. Come back to a swim, a daybed on the roof and a team that knows your name by the second morning.</p>
+    <div class="facts"><div><b>20</b><span>rooms</span></div><div><b>5 min</b><span>walk to Tha Phae Gate</span></div><div><b>9.7</b><span>staff rating on Booking.com</span></div></div>
+  </div>
+  <div class="collage">
+    <img class="c1" src="img/reception.jpg" alt="Marble reception with the Kate &amp; Hasu lotus logo" loading="lazy">
+    <img class="c2" src="img/sign.jpg" alt="Round lotus sign against blue sky" loading="lazy">
+    <img class="c3" src="img/pool-wide.jpg" alt="Turquoise pool in front of the lounge" loading="lazy">
+    <img class="c4" src="img/stairs.jpg" alt="White staircase with carved wooden monkeys" loading="lazy" style="object-position:70% 50%">
+  </div>
+</div></section>
+
+<style>
+.rooms{background:var(--paper);border-block:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;gap:8px 48px;justify-content:space-between;align-items:end;margin-bottom:34px}
+.rhead p{margin:0;color:var(--mute);max-width:30em}
+.room{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.room+.room{margin-top:clamp(48px,7vw,96px)}
+.room.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.room.flip .slider{order:2}
+.slider{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px}
+.track::-webkit-scrollbar{display:none}
+.track img{flex:0 0 100%;width:100%;aspect-ratio:3/2;object-fit:cover;scroll-snap-align:start}
+.sbtn{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,253,248,.88);color:#2e2c1a;font-size:18px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.sbtn.p{left:12px}.sbtn.n{right:12px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:12px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background .2s}
+.dots i.on{background:var(--olive)}
+.rinfo h3{margin:0;font-family:Italiana,serif;font-weight:400;font-size:clamp(34px,3.6vw,46px);text-transform:uppercase;color:var(--olive);line-height:1}
+.rinfo .price{margin:10px 0 16px;color:var(--mute);font-size:15px}
+.rinfo .price b{font-weight:300;font-size:26px;color:var(--ink)}
+.rinfo p{color:var(--mute);margin:0 0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;list-style:none}
+.chips li{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.inroom{margin-top:clamp(48px,7vw,90px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.inroom figure{margin:0}
+.inroom img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.inroom figcaption{font-size:14.5px;color:var(--mute);margin-top:8px}
+.rules{margin-top:26px;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:860px){.room,.room.flip{grid-template-columns:minmax(0,1fr)}.room.flip .slider{order:0}.inroom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.inroom figure:last-child{grid-column:1/-1}}
+</style>
+<section class="band rooms" id="rooms"><div class="wrap">
+  <div class="rhead"><h2>Rooms</h2><p>Two calm room types in white linen, pale pine and Carrara marble, each with a mural of Chiang Mai's misty mountains above the bed.</p></div>
+  <div id="roomlist"></div>
+  <div class="inroom">
+    <figure><img src="img/amenities.jpg" alt="Kate &amp; Hasu branded toiletries" loading="lazy"><figcaption>Our own lotus toiletries</figcaption></figure>
+    <figure><img src="img/bathroom.jpg" alt="White en-suite bathroom with rain shower" loading="lazy" style="object-position:50% 60%"><figcaption>En-suite shower in every room</figcaption></figure>
+    <figure><img src="img/room-402.jpg" alt="Wooden room sign 402 with an engraved lotus" loading="lazy"><figcaption>A lotus on every door</figcaption></figure>
+  </div>
+  <div class="rules"><span>Up to 2 guests per room</span><span>No extra beds</span><span>Check-in 14:00 · check-out 12:00</span><span>Non-smoking rooms</span><span>24-hour front desk</span></div>
+</div></section>
+
+<style>
+.poolband{position:relative;min-height:clamp(520px,80vh,820px);display:grid;align-items:end;color:#fff;overflow:hidden}
+.poolband>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poolband::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,16,.62) 0%,rgba(10,22,16,.2) 50%,transparent 75%)}
+.pin{position:relative;z-index:1;max-width:1240px;width:100%;margin:0 auto;padding:clamp(40px,6vw,90px) max(5vw,16px)}
+.pin .script{font-size:clamp(46px,6vw,84px);line-height:1;text-shadow:var(--glow);display:block}
+.pin h2{color:#fff;margin-top:6px}
+.pin p{max-width:28em;font-size:18px;color:#eef0e8;margin:0}
+</style>
+<section class="poolband" id="pool">
+  <img src="img/pool-garden.jpg" alt="Plunge pool beside a living green wall with rattan chairs" loading="lazy">
+  <div class="pin"><span class="script">slow afternoons</span><h2>The plunge pool</h2><p>A cool swim under a living green wall, wicker loungers in the shade and the lounge doors folded open onto the water.</p></div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(170px,19vw,250px);gap:14px;margin-top:30px}
+.tile{position:relative;overflow:hidden;border-radius:6px;margin:0;cursor:zoom-in}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));font-size:15.5px}
+.tile figcaption b{display:block;font-family:Italiana,serif;font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 2}.t6{grid-column:span 2}
+@media(max-width:820px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t1,.t2,.t6{grid-column:span 2}.t1{grid-row:span 2}}
+@media(max-width:460px){.bento{grid-template-columns:minmax(0,1fr)}.t1,.t2,.t6{grid-column:auto}.t1{grid-row:auto}}
+</style>
+<section class="band" id="house"><div class="wrap">
+  <div class="rhead" style="margin-bottom:0"><h2>The house</h2><p class="lead" style="margin:0">Four floors of quiet corners, from the marble lounge to the rooftop at golden hour.</p></div>
+  <div class="bento" id="bento"></div>
+</div></section>
+
+<style>
+.bfast{background:var(--paper);border-block:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.bpics{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.bpics img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.bpics img:first-child{aspect-ratio:4/5}
+.bgrid ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.bgrid li{display:flex;gap:12px;align-items:baseline;color:var(--mute)}
+.bgrid li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--wood);translate:0 -2px}
+@media(max-width:820px){.bgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band bfast" id="breakfast"><div class="wrap bgrid">
+  <div class="bpics"><img src="img/breakfast.jpg" alt="Breakfast plate with eggs, toast, juice and coffee" loading="lazy" style="object-position:40% 50%"><img src="img/coffee-laptop.jpg" alt="Coffee and croissants on a wooden table" loading="lazy"></div>
+  <div>
+    <h2>Breakfast, made for you</h2>
+    <p class="lead">No buffet line. Every morning your breakfast is cooked to order and served by the pool or in the dining room.</p>
+    <ul><li>Asian and American dishes</li><li>Vegetarian and vegan on request</li><li>Breakfast to go for early departures</li><li>Snacks and drinks by the pool all day</li></ul>
+  </div>
+</div></section>
+
+<style>
+.reviews .score{display:flex;align-items:end;gap:18px;flex-wrap:wrap}
+.score b{font-weight:200;font-size:clamp(84px,10vw,140px);line-height:.85;letter-spacing:-.04em}
+.score span{color:var(--mute);padding-bottom:10px}
+.rgrid2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);margin-top:30px}
+.bars{display:grid;gap:12px}
+.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:12px;align-items:center;font-size:15px}
+.bars s{display:block;height:4px;background:var(--line);border-radius:4px;overflow:hidden;text-decoration:none}
+.bars s i{display:block;height:100%;background:var(--olive)}
+.bars em{font-style:normal;text-align:right}
+.quotes{display:grid;gap:22px}
+.quotes blockquote{margin:0;padding-left:22px;border-left:1px solid var(--wood);font-size:clamp(19px,1.8vw,23px);line-height:1.35;font-weight:300}
+.quotes cite{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:6px}
+.src{font-size:13.5px;color:var(--mute);margin-top:22px}
+@media(max-width:820px){.rgrid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band reviews" id="reviews"><div class="wrap">
+  <h2>What guests say</h2>
+  <div class="score"><b>8.5</b><span>Very good · 300 reviews on Booking.com</span></div>
+  <div class="rgrid2">
+    <div class="bars" id="bars"></div>
+    <div class="quotes">
+      <blockquote>“Clean and fresh design, great AC and wonderful breakfast.”<cite>Michael, United Kingdom</cite></blockquote>
+      <blockquote>“The staff are the kindest we have met during our stay.”<cite>Georgia, New Zealand</cite></blockquote>
+      <blockquote>“Entire hotel was aesthetically very pleasing, with lots of character.”<cite>L., United Kingdom</cite></blockquote>
+    </div>
+  </div>
+  <p class="src">Scores and excerpts from verified guest reviews on Booking.com, December 2026.</p>
+</div></section>
+
+<style>
+.gallery{background:var(--deep);color:#ece7d6}
+.gallery h2{color:#e6dfa8}
+.ghead{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid rgba(236,231,214,.3);background:none;color:inherit;font:400 14.5px Geist,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:#ece7d6;color:#1c2620;border-color:#ece7d6}
+.masonry{columns:4 260px;column-gap:12px;margin-top:30px}
+.masonry button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;background:none;cursor:zoom-in;break-inside:avoid;border-radius:4px;overflow:hidden}
+.masonry img{width:100%;height:auto;transition:opacity .3s,transform .5s}
+.masonry button:hover img{transform:scale(1.03)}
+.gcount{color:#aeb3a4;font-size:14px;margin-top:6px}
+</style>
+<section class="band gallery" id="gallery"><div class="wrap">
+  <div class="ghead"><div><h2 style="margin:0">Gallery</h2><div class="gcount" id="gcount"></div></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter photos"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="rooms" aria-pressed="false">Rooms</button><button type="button" data-f="pool" aria-pressed="false">Pool &amp; rooftop</button><button type="button" data-f="house" aria-pressed="false">The house</button><button type="button" data-f="food" aria-pressed="false">Food</button></div></div>
+  <div class="masonry" id="masonry"></div>
+</div></section>
+
+<style>
+.around .agrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.around .agrid>img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.route{list-style:none;padding:0;margin:26px 0 0;position:relative}
+.route::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:1px;background:var(--wood)}
+.route li{position:relative;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:10px 0 10px 36px;align-items:baseline;border-bottom:1px solid var(--line)}
+.route li::before{content:"";position:absolute;left:4px;top:18px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--wood)}
+.route li:first-child::before{background:var(--wood)}
+.route b{font-weight:300;font-size:22px;white-space:nowrap}
+.route span{color:var(--mute)}
+@media(max-width:820px){.around .agrid{grid-template-columns:minmax(0,1fr)}.around .agrid>img{aspect-ratio:3/2}}
+</style>
+<section class="band around" id="around"><div class="wrap agrid">
+  <img src="img/bike-ride.jpg" alt="A guest cycling past the white hotel wall" loading="lazy" style="object-position:30% 50%">
+  <div>
+    <h2>Chiang Mai on foot</h2>
+    <p class="lead">Borrow a bicycle or simply walk: the old city, the night markets and the river are all close.</p>
+    <ol class="route" id="route"></ol>
+    <a class="btn" style="margin-top:26px;color:var(--olive)" href="https://www.google.com/maps/search/?api=1&amp;query=Kate+and+Hasu+Boutique+Chiangmai">Open in Google Maps</a>
+  </div>
+</div></section>
+
+<style>
+.book{position:relative;color:#fff;overflow:hidden}
+.book>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book::after{content:"";position:absolute;inset:0;background:rgba(14,22,16,.55)}
+.bk{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:center}
+.bk .script{font-size:clamp(50px,6vw,84px);line-height:1;display:block;text-shadow:var(--glow)}
+.bk h2{color:#fff}
+.bk p{color:#e7e9e0;max-width:30em}
+.perks{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px;color:#e7e9e0}
+.perks li::before{content:"✓";margin-right:10px;color:#e6c38f}
+form.f{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+form.f label{display:block;font-size:13.5px;color:var(--mute);margin-bottom:5px}
+form.f input,form.f select{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:400 16px Geist,sans-serif}
+form.f .wide{grid-column:1/-1}
+.bk form .hint{margin:0;font-size:14px;color:var(--mute)}
+.out{grid-column:1/-1;display:none;gap:12px}
+.out.on{display:grid}
+.out pre{margin:0;white-space:pre-wrap;font:300 15px/1.55 Geist,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{color:var(--olive)}
+@media(max-width:860px){.bk{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){form.f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band book" id="book">
+  <img src="img/rooftop.jpg" alt="" loading="lazy">
+  <div class="wrap bk">
+    <div><span class="script">stay with us</span><h2>Book direct</h2><p>Booking on our own site goes straight to the front desk: no platform fees, a personal reply and our best available rate.</p>
+      <ul class="perks"><li>Our best available rate</li><li>Breakfast cooked to order</li><li>Free Wi‑Fi and parking</li><li>Late check-out on request</li></ul></div>
+    <form class="f" id="f" novalidate>
+      <div><label for="ci">Check-in</label><input id="ci" type="date"></div>
+      <div><label for="co">Check-out</label><input id="co" type="date"></div>
+      <div><label for="gu">Guests</label><select id="gu"><option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option></select></div>
+      <div><label for="ty">Room</label><select id="ty"><option>Double room</option><option>Twin room</option><option>Mix of both</option></select></div>
+      <div class="wide"><label for="nm">Your name</label><input id="nm" type="text" autocomplete="name" placeholder="Full name"></div>
+      <p class="hint wide" id="hint"></p>
+      <button class="btn fill wide" type="submit">Prepare my booking request</button>
+      <div class="out" id="out" aria-live="polite"><pre id="msg"></pre><div class="acts"><a class="btn" id="mail" href="mailto:contact@kateandhasu.com">Email the front desk</a><button class="btn" type="button" id="cp">Copy request</button></div></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.contact .cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start}
+.contact .cgrid h2{grid-column:1/-1;margin:0}
+.contact small{display:block;color:var(--mute);font-size:13.5px;margin-bottom:6px}
+.contact .cgrid div{font-size:17px}
+footer{background:var(--deep);color:#aeb3a4;font-size:13.5px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer .logo{color:#ece7d6;font-size:16px}
+@media(max-width:860px){.contact .cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:480px){.contact .cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <h2>Contact</h2>
+  <div><small>Address</small>15/2 Kotchasarn Road, Soi 3, Chang Khlan, Mueang Chiang Mai 50100</div>
+  <div><small>Front desk, 24 hours</small><a href="tel:+6653271355">+66 53 271 355</a></div>
+  <div><small>Email</small><a href="mailto:contact@kateandhasu.com">contact@kateandhasu.com</a></div>
+</div></section>
+<footer><div class="wrap"><span class="logo">KATE &amp; HASU</span><span>Boutique Chiangmai · Website concept by DIVANNÉ STUDIO</span></div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,10,.94);display:none;align-items:center;justify-content:center;padding:56px 12px}
+.lb.on{display:flex}
+.lb img{max-width:min(1400px,100%);max-height:100%;object-fit:contain;border-radius:4px}
+.lb p{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#d9dccd;font-size:14px;margin:0}
+.lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:20px;cursor:pointer}
+.lb .x{top:12px;right:12px}.lb .l{left:12px;top:50%;translate:0 -50%}.lb .r{right:12px;top:50%;translate:0 -50%}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbimg" alt=""><p id="lbcap"></p><button class="x" id="lbx" aria-label="Close">✕</button><button class="l" id="lbl" aria-label="Previous photo">←</button><button class="r" id="lbr" aria-label="Next photo">→</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const P=[
+ ['facade-sky','house','The facade at noon'],['pool-lounge','pool','The lounge opens onto the pool'],['double','rooms','Double room'],['twin','rooms','Twin room'],['rooftop','pool','Rooftop daybeds at sunset'],['pool-garden','pool','Plunge pool and green wall'],
+ ['reception','house','Marble reception'],['lounge-pool','pool','Poolside lounge'],['newspapers','rooms','Lazy mornings'],['breakfast','food','Breakfast, cooked to order'],['facade-tall','house','Kate &amp; Hasu from the lane'],['lounge-bar','house','Lounge and snack bar'],
+ ['hat-bed','rooms','Unpacked in the Twin'],['pool-deck','pool','Pool deck'],['sign','house','Our lotus sign'],['dining','house','The dining room'],['guest-bed','rooms','Settling in'],['pool-wide','pool','Turquoise afternoons'],
+ ['logo-wall','house','The lotus wall'],['coffee-laptop','food','Coffee and croissants'],['nightstand','rooms','Coffee between the beds'],['bike-ride','house','Off to the old city'],['pool-cookies','pool','Cookies by the pool'],['desk-hat','rooms','Marble desk and pine hooks'],
+ ['lounge-sofas','house','Guest lounge'],['stairs','house','The white staircase'],['amenities','rooms','Lotus toiletries'],['roof-sky','house','Slatted wood and sky'],['dining-guest','house','Working from the dining room'],['pool-cafe-soft','pool','Poolside reading'],
+ ['bike-sign','house','Bicycles for guests'],['desk-tall','rooms','Ghost chair and desk'],['fountain','house','Stone lotus fountains'],['room-402','rooms','Room 402'],['gym','house','Fitness room'],['curtain','rooms','Soft morning light'],
+ ['bike-parked','house','At the front steps'],['bathroom','rooms','En-suite shower'],['safe','rooms','In-room safe'],['desk-tall-2','rooms','Room details']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src=n=>`img/${n}.jpg`;
+
+/* rooms */
+const rooms=[
+ {n:'Double room',p:'from <b>THB 1,890</b> / night',d:'One large double bed under the misty-mountain mural, a pine bench at its foot, a marble desk with a ghost chair and a built-in safe.',pics:['double','newspapers','guest-bed','desk-hat','safe'],t:['1 large double bed','2 guests','Air-conditioning','Flat-screen TV','Mini-fridge','Free Wi‑Fi']},
+ {n:'Twin room',p:'<b>Best rate</b> when you book direct',d:'Two single beds with a shared bedside table and seating area, ideal for friends travelling together.',pics:['twin','hat-bed','nightstand','desk-tall','curtain'],t:['2 single beds','2 guests','Air-conditioning','Flat-screen TV','Safe','Bottled water']}];
+$('roomlist').innerHTML=rooms.map((r,i)=>`<article class="room${i%2?' flip':''}"><div class="slider"><div class="track" tabindex="0" aria-label="${r.n} photos">${r.pics.map((p,j)=>`<img src="${src(p)}" alt="${r.n}, photo ${j+1}" loading="lazy">`).join('')}</div><button class="sbtn p" type="button" aria-label="Previous photo">←</button><button class="sbtn n" type="button" aria-label="Next photo">→</button><div class="dots">${r.pics.map((_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</div></div><div class="rinfo"><h3>${r.n}</h3><div class="price">${r.p}</div><p>${r.d}</p><ul class="chips">${r.t.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn fill" href="#book" data-room="${r.n}">Book this room</a></div></article>`).join('');
+document.querySelectorAll('.slider').forEach(s=>{
+  const tr=s.querySelector('.track'),dots=[...s.querySelectorAll('.dots i')];
+  const go=d=>tr.scrollTo({left:tr.scrollLeft+d*tr.clientWidth,behavior:'smooth'});
+  s.querySelector('.p').addEventListener('click',()=>go(-1));
+  s.querySelector('.n').addEventListener('click',()=>go(1));
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+  tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);dots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+});
+document.querySelectorAll('[data-room]').forEach(a=>a.addEventListener('click',()=>{$('ty').value=a.dataset.room}));
+
+/* bento */
+const B=[['rooftop','Rooftop','Daybeds at golden hour','t1'],['lounge-bar','Lounge','Marble bar and sheepskin stools','t2'],['dining','Dining room','For long breakfasts','t3'],['gym','Fitness room','Keep the routine','t4'],['pool-lounge','Poolside','Doors open onto the water','t6'],['reception','Reception','Marble, wood and a lotus','t6']];
+$('bento').innerHTML=B.map(([n,h,c,t])=>`<figure class="tile ${t}" data-n="${n}"><img src="${src(n)}" alt="${h}" loading="lazy"><figcaption><b>${h}</b>${c}</figcaption></figure>`).join('');
+
+/* ratings */
+const R=[['Staff',9.7],['Location',9.3],['Free Wi‑Fi',8.9],['Cleanliness',8.7],['Comfort',8.7],['Value for money',8.6],['Facilities',8.1]];
+$('bars').innerHTML=R.map(([k,v])=>`<div><span>${k}</span><s><i style="width:${v*10}%"></i></s><em>${v.toFixed(1)}</em></div>`).join('');
+
+/* route */
+const S=[['Home','Kate & Hasu, Kotchasarn Soi 3'],['5 min','Tha Phae Gate and the old city'],['9 min','Chiang Mai Night Bazaar'],['8 min','Ping riverside'],['10 min','Warorot Market'],['14 min','Sunday Walking Street'],['15 min','Wat Chedi Luang'],['9 min drive','Chiang Mai airport']];
+$('route').innerHTML=S.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join('');
+
+/* gallery + lightbox */
+let list=P.slice(),cur=0;
+const draw=f=>{list=f==='all'?P.slice():P.filter(p=>p[1]===f);$('masonry').innerHTML=list.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Open photo: ${p[2]}"><img src="${src(p[0])}" alt="${p[2]}" loading="lazy"></button>`).join('');$('gcount').textContent=`${list.length} photographs of the hotel`};
+draw('all');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)});
+const lb=$('lb'),show=i=>{cur=(i+list.length)%list.length;$('lbimg').src=src(list[cur][0]);$('lbimg').alt=list[cur][2].replace('&amp;','&');$('lbcap').innerHTML=`${list[cur][2]} · ${cur+1} / ${list.length}`};
+const open=i=>{show(i);lb.classList.add('on');document.body.style.overflow='hidden';$('lbx').focus()};
+const close=()=>{lb.classList.remove('on');document.body.style.overflow=''};
+$('masonry').addEventListener('click',e=>{const b=e.target.closest('button');if(b)open(Number(b.dataset.i))});
+$('bento').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;$('filters').querySelector('[data-f=all]').click();open(P.findIndex(p=>p[0]===t.dataset.n))});
+$('lbx').addEventListener('click',close);$('lbl').addEventListener('click',()=>show(cur-1));$('lbr').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+/* nav */
+const nav=$('nav'),hero=$('top');
+const io=new IntersectionObserver(([en])=>nav.classList.toggle('solid',!en.isIntersecting),{rootMargin:'-80px 0px 0px 0px'});io.observe(hero);
+$('burger').addEventListener('click',()=>{const o=$('links').classList.toggle('open');$('burger').setAttribute('aria-expanded',o)});
+$('links').addEventListener('click',e=>{if(e.target.tagName==='A')$('links').classList.remove('open')});
+
+/* booking */
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const t=new Date(),a=new Date(t),b=new Date(t);a.setDate(t.getDate()+7);b.setDate(t.getDate()+10);
+for(const [x,y] of [['hci','ci'],['hco','co']]){$(x).value=$(y).value=x==='hci'?iso(a):iso(b);$(x).min=$(y).min=iso(t)}
+const rooms4=()=>Math.ceil(Number($('gu').value)/2);
+const upd=()=>{const r=rooms4(),g=$('gu').value;$('hint').textContent=`${g} guest${g>1?'s':''} → ${r} room${r>1?'s':''}. Each room sleeps up to 2.`};
+$('gu').addEventListener('change',upd);upd();
+$('hbar').addEventListener('submit',e=>{e.preventDefault();$('ci').value=$('hci').value;$('co').value=$('hco').value;$('gu').value=$('hgu').value;upd();$('book').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('nm').focus({preventScroll:true}),700)});
+const nice=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!$('ci').value||!$('co').value)return;
+  const [y1,m1,d1]=$('ci').value.split('-').map(Number),[y2,m2,d2]=$('co').value.split('-').map(Number);
+  const n=Math.round((new Date(y2,m2-1,d2)-new Date(y1,m1-1,d1))/864e5);
+  if(n<1){$('co').value='';$('co').focus();return}
+  const r=rooms4(),g=$('gu').value,name=$('nm').value.trim();
+  const msg=`Hello Kate & Hasu team,\n\nI'd like to book directly:\n${nice($('ci').value)} → ${nice($('co').value)} (${n} night${n>1?'s':''})\n${g} guest${g>1?'s':''}, ${r} room${r>1?'s':''} · ${$('ty').value}\n\nCould you confirm availability and your direct rate?\nThank you!${name?'\n'+name:''}`;
+  $('msg').textContent=msg;
+  $('mail').href='mailto:contact@kateandhasu.com?subject='+encodeURIComponent('Direct booking request')+'&body='+encodeURIComponent(msg);
+  $('out').classList.add('on');
+});
+const cp=$('cp');
+cp.addEventListener('click',()=>{const tx=$('msg').textContent;if(!navigator.clipboard){cp.textContent='Select the text to copy';return}navigator.clipboard.writeText(tx).then(()=>{cp.textContent='Copied'},()=>{cp.textContent='Select the text to copy'});setTimeout(()=>{cp.textContent='Copy request'},2200)});
+}
+</script>
+</body>
+</html>
